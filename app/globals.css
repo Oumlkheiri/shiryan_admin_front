@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@source "../components/**/*.{ts,tsx}";
+@source "../app/**/*.{ts,tsx}";
+
+@theme {
+  --color-blood: #96112a;
+  --color-blood-mid: #b0203c;
+  --color-blood-dark: #70061a;
+  --color-cream: #FBFBFB;
+  --color-beige: #f1ebe1;
+  --color-blush: #f3dfd8;
+  --color-sand: #e8d8c4;
+  --color-taupe: #c7b7a3;
+  --color-primary: #96112a;
+  --color-primary-hover: #70061a;
+  --color-primary-light: #f3dfd8;
+  --color-success: #1f8f5f;
+  --color-success-light: #e8f5ef;
+  --color-amber: #9a5a12;
+
+  --shadow-card: 0 22px 64px rgba(150, 17, 42, 0.1);
+  --shadow-card-sm: 0 4px 16px rgba(150, 17, 42, 0.1);
+}
+
+body {
+  background-color: #FBFBFB;
+  font-family: "Cairo", "Aptos", "Segoe UI", Arial, sans-serif;
+  color: #96112a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7b7a3;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #96112a;
+}

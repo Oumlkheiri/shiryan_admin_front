@@ -1,0 +1,70 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Administrateur" as Admin
+
+rectangle "Shiryan Admin" {
+  usecase "Se connecter" as UC_Login
+  usecase "Acceder au dashboard" as UC_Dashboard
+  usecase "Consulter statistiques globales" as UC_GlobalStats
+  usecase "Consulter evaluations recentes" as UC_RecentEvals
+
+  usecase "Consulter liste des donneurs" as UC_ViewDonors
+  usecase "Rechercher un donneur" as UC_SearchDonor
+  usecase "Filtrer les donneurs" as UC_FilterDonor
+  usecase "Paginer les donneurs" as UC_PageDonor
+  usecase "Exporter les donneurs en CSV" as UC_ExportCSV
+  usecase "Exporter les donneurs en PDF" as UC_ExportPDF
+
+  usecase "Consulter liste des evaluations" as UC_ViewEvals
+  usecase "Rechercher une evaluation" as UC_SearchEval
+  usecase "Filtrer les evaluations" as UC_FilterEval
+  usecase "Paginer les evaluations" as UC_PageEval
+  usecase "Voir detail d'une evaluation" as UC_EvalDetails
+
+  usecase "Consulter centres de don" as UC_ViewCenters
+  usecase "Ajouter un centre" as UC_AddCenter
+  usecase "Modifier un centre" as UC_EditCenter
+  usecase "Activer ou desactiver un centre" as UC_ToggleCenter
+
+  usecase "Consulter statistiques detaillees" as UC_ViewStats
+  usecase "Changer la periode d'analyse" as UC_ChangePeriod
+  usecase "Consulter graphiques par region" as UC_RegionCharts
+  usecase "Consulter repartition des risques" as UC_RiskCharts
+  usecase "Consulter repartition des groupes sanguins" as UC_BloodCharts
+  usecase "Consulter evolution de l'eligibilite" as UC_EligibilityCharts
+
+  usecase "Se deconnecter" as UC_Logout
+}
+
+Admin --> UC_Login
+Admin --> UC_Dashboard
+Admin --> UC_ViewDonors
+Admin --> UC_ViewEvals
+Admin --> UC_ViewCenters
+Admin --> UC_ViewStats
+Admin --> UC_Logout
+
+UC_Dashboard .> UC_GlobalStats : <<include>>
+UC_Dashboard .> UC_RecentEvals : <<include>>
+
+UC_ViewDonors .> UC_SearchDonor : <<include>>
+UC_ViewDonors .> UC_FilterDonor : <<include>>
+UC_ViewDonors .> UC_PageDonor : <<include>>
+UC_ViewDonors .> UC_ExportCSV : <<extend>>
+UC_ViewDonors .> UC_ExportPDF : <<extend>>
+
+UC_ViewEvals .> UC_SearchEval : <<include>>
+UC_ViewEvals .> UC_FilterEval : <<include>>
+UC_ViewEvals .> UC_PageEval : <<include>>
+UC_ViewEvals .> UC_EvalDetails : <<extend>>
+
+UC_ViewStats .> UC_ChangePeriod : <<include>>
+UC_ViewStats .> UC_RegionCharts : <<include>>
+UC_ViewStats .> UC_RiskCharts : <<include>>
+UC_ViewStats .> UC_BloodCharts : <<include>>
+UC_ViewStats .> UC_EligibilityCharts : <<include>>
+
+@enduml
